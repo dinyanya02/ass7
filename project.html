@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<head>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+            width: 600px;
+            margin: 0 auto;
+        }
+        .accordion-header {
+            background-color: #f1f1f1;
+            border: 1px solid #ccc;
+            padding: 12px;
+            cursor: pointer;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+        .accordion-header:hover {
+            background-color: #ddd;
+        }
+        .accordion-content {
+            display: none; 
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-top: none;
+        }
+    </style>
+</head>
+<body>
+    <h2>accordion menu</h2>
+    <div id="myAccordion">
+        <div class="accordion-header">What is jQuery?</div>
+        <div class="accordion-content">
+            <p>jQuery is a fast, small, and feature—rich JavaScript library. It simplifies things like crawling and manipulating HTML documents, event handling, animation, and Ajax.</p>
+        </div>
+        
+        <div class="accordion-header">What is a selector?</div>
+        <div class="accordion-content">
+            <p>The jQuery selector is a function that finds ("selects") HTML elements based on their tag name, id, classes, attributes, etc. </p>
+        </div>
+        
+        <div class="accordion-header">What is .animate()?</div>
+        <div class="accordion-content">
+            <p>The '.animate()` method allows us to create custom animations for CSS properties such as resizing, position, or transparency.</p>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+    $(document).ready(function() {
+        $("#myAccordion .accordion-header").click(function(){
+            let $contentPanel = $(this).next(".accordion-content");
+            $contentPanel.slideToggle("fast");
+            $("#myAccordion .accordion-content").not($contentPanel).slideUp("fast");
+        });
+    });
+    </script>
+
+</body>
+</html>
